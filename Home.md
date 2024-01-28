@@ -12,6 +12,6 @@ The purpose of the system is to enable the near-real-time monitoring of the DAS 
 3. Saves the data to the HUJI NAS
 4. Transfers the data to the HUJI cluster
 
-You can find the detailed description of the system in the [System Architecture](system_architecture.md) page.
+You can find the detailed description of the system in the [System Architecture](wiki/System_Architecture.md) page.
 
-The documentation of the system is available at [Documentation](documentation.md).
+The documentation of the system is available at [Documentation](wiki/Documentation.md).
