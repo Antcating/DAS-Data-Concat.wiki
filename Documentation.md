@@ -62,7 +62,7 @@ Along-side with the data, the receiver saves the metadata about the data once a 
 
 #### File logging
 
-Logging is performed using the `logging` library. The logs are saved `LOCALPATH` defined in the configuration file. The logs are written to the file `log`. The logs are rotated once a day. 
+Logging is performed using the `logging` library. The logs are saved `LOCALPATH` defined in the configuration file. The logs are written to the file `log`. The logs are rotated by size: the maximum size of the log is 100Mb. The logs are backed up 10 times. 
 
 #### Telegram logging
 
