@@ -16,6 +16,7 @@
     - [Reading files](#reading-files)
     - [Concatenation](#concatenation-1)
       - [Two-list concatenation](#two-list-concatenation)
+    - [Saving data to NAS](#saving-data-to-nas)
 - [Logging](#logging)
   - [File logging](#file-logging)
   - [Telegram logging](#telegram-logging)
@@ -104,6 +105,10 @@ The concatenator concatenates the data in two lists: `major` and `minor`. The `m
 
 This approach allows to eliminate unnecessary resizes of the numpy arrays (which wold be necessary if the concatenator would concatenate data in one list, due to 2 seconds parity).
 
+### Saving data to NAS
+
+The concatenator saves the data to the NAS in the following format: `YYYY/YYYYMMDD/YYYYMMDD_{chunk timestamp}.h5`. The path is defined in the configuration file. The concatenator saves the data to the NAS mounted to the HUJI receiver and concatenator.
+
 # Logging 
 
 ## File logging
@@ -113,7 +118,6 @@ Logging is performed using the `logging` library. The logs are saved `LOCALPATH`
 ## Telegram logging
 
 Also, the critical logs are sent to the Telegram channel. The Telegram channel and Telegram bot are defined in the configuration file.
-
 
 # Alerts and notifications
 
