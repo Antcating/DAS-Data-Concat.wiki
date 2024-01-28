@@ -9,10 +9,16 @@
       - [Decoding data](#decoding-data)
       - [Downsampling data](#downsampling-data)
       - [Saving data](#saving-data)
-    - [Logging](#logging)
-      - [File logging](#file-logging)
-      - [Telegram logging](#telegram-logging)
     - [Schedulling](#schedulling)
+  - [HUJI Concatenator](#huji-concatenator)
+    - [Concatenation](#concatenation)
+      - [Reading directories](#reading-directories)
+      - [Reading files](#reading-files)
+      - [Concatenation](#concatenation-1)
+        - [Two-list concatenation](#two-list-concatenation)
+  - [Logging](#logging)
+    - [File logging](#file-logging)
+    - [Telegram logging](#telegram-logging)
   - [Alerts and notifications](#alerts-and-notifications)
 
 ## HUJI Receiver
@@ -25,7 +31,7 @@ The data is received from the Febus's DAS data sender in the form of ZMQ packets
 
 ### Receiver specification
 
-ZMQ connection is established using PyZMQ library. The receiver operates in REQ mode. The receiver sends the request to the Febus's DAS data sender and waits for responce. The request is composed of timestamp of the last received packet. If the timestamp is not defined, the receiver requests the data with timestamp 0. 
+ZMQ connection is established using PyZMQ library. The receiver operates in REQ mode. The receiver sends the request to the Febus's DAS data sender and waits for responce. The request is composed of timestamp of the last received packet. If the timestamp is not defined, the receiver requests the data with timestamp 0.
 
 #### Connecting to the sender
 
@@ -35,7 +41,7 @@ The receiver tries to connect to the Febus's DAS data sender. This connection is
 
 If the receiver does not receive the data within the defined timeout (`zmq.RCVTIMEO`, `zmq.SNDTIMEO`), the receiver sends the request again. If the receiver does not receive the data within the defined number of retries (`self.attempts`), the receiver closes ZMQ connection and tries to reconnect from the beginning.
 
-If the receiver receives the packet, the receiver checks the timestamp of the received data. If the timestamp is not equal to the timestamp of the last received packet, the receiver continues processing this packet.
+If the receiver receives the packet, the receiver checks the timestamp of the received data. If the timestamp is not equal to the timestamp of the last received packet, the receiver continues processing this packet. The timestamp of the new packet is saved to the temporal file, which can be used upon restart of the receiver. 
 
 #### Decoding data
 
@@ -58,19 +64,56 @@ Along-side with the data, the receiver saves the metadata about the data once a 
 - `down_factor_time` - downsampling factor in time
 - `unit_size` - size of the data in seconds
 
-### Logging 
-
-#### File logging
-
-Logging is performed using the `logging` library. The logs are saved `LOCALPATH` defined in the configuration file. The logs are written to the file `log`. The logs are rotated by size: the maximum size of the log is 100Mb. The logs are backed up 10 times. 
-
-#### Telegram logging
-
-Also, the critical logs are sent to the Telegram channel. The Telegram channel and Telegram bot are defined in the configuration file.
-
 ### Schedulling
 
 As target system is Linux, the receiver is scheduled using `systemd service`. The service is defined in the `FebusDASClient.service` file. The service is started at the boot and restarted if the receiver is stopped.
+
+## HUJI Concatenator
+
+The HUJI concatenator concatenates the data to the HDF5 files and saves them to the HUJI NAS. The concatenation is performed once a day at 03:00 AM. Data is concatenated in chucks of the defined size. The size of the chunk is defined in the configuration file. The files are saved to HUJI NAS in the directory defiend in configuration file. The files are saved in the following format: `YYYY/YYYYMMDD/YYYYMMDD_{chunk timestamp}.h5
+
+### Concatenation
+
+The concatenation is performed using the `h5py` library. The concatenation is started at 03:00 AM. The concatenation is performed in the following way:
+
+#### Reading directories
+The concatenator scans for the directories in the path specified in the configuration file. The directories are scanned in the following format: `YYYY/YYYYMMDD`. The directories are sorted by date. All directories are checked if they were already concatenated. If the diretory was already concatenated, the concatenator skips it.
+
+#### Reading files
+
+On the first iteration over the files in the directory, concatenator reads attributes from the JSON file to get the information about the data. The attributes are defined in the section [Saving Data](#saving-data). 
+
+The concatenator scans selected directory for files which end with `.h5`. Finds last concatenated file and starts concatenation from the nearest in the list of files. 
+
+#### Concatenation
+
+The concatenator concatenates the data to the file until the file size is equal to the defined chunk size. If the file size is larger than the defined chunk size, the concatenator closes the file and starts concatenation to the new file.
+
+If data contains the gaps, the concatenator concatenates the data until the gap. The concatenator closes the file and starts concatenation to the new file. 
+
+If the concatenator reaches the end of the day, the concatenator closes the file and starts concatenation to the new file. 
+
+The concatenator concatenates the data until the end of the directory.
+
+##### Two-list concatenation
+
+The concatenator concatenates the data in two lists: `major` and `minor`. The `major` and `minor` lists contain even and odd packets respectively. The concatenator concatenates the data in the following way:
+- If previously concatenated packet has the timestamp that smaller than the timestamp of the next file in `major` list by unit size of the packet, the concatenator concatenates data with the packet from the `major` list.
+- If previously concatenated packet has the timestamp that is larger than the timestamp of the next file in `major` list by unit size of the packet, the concatenator tries concatenate data with the packet from the `minor` list.
+- If the concatenator cannot concatenate data with the packet from the `minor` list, the data has a gap. The concatenator closes the file and starts concatenation to the new file.
+
+This approach allows to eliminate unnecessary resizes of the numpy arrays (which wold be necessary if the concatenator would concatenate data in one list, due to 2 seconds parity).
+
+## Logging 
+
+### File logging
+
+Logging is performed using the `logging` library. The logs are saved `LOCALPATH` defined in the configuration file. The logs are written to the file `log`. The logs are rotated by size: the maximum size of the log is 100Mb. The logs are backed up 10 times. 
+
+### Telegram logging
+
+Also, the critical logs are sent to the Telegram channel. The Telegram channel and Telegram bot are defined in the configuration file.
+
 
 ## Alerts and notifications
 
