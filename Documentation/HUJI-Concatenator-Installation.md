@@ -41,8 +41,6 @@ This project has scheduling scripts, which could help automate packet concatenat
 
 A step by step series of guide that tell you how to get a packet concatenation running.
 
-**Make sure, that you completed all installation steps described in [README](../README.md).**
-
 Create virtual environment for Packet Concatenation:
 
 ```
