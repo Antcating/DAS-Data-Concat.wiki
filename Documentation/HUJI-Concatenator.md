@@ -33,7 +33,7 @@ The concatenator scans for the directories in the path specified in the configur
 
 ### Reading files
 
-On the first iteration over the files in the directory, concatenator reads attributes from the JSON file to get the information about the data. The attributes are defined in the section [Saving Data](#saving-data). 
+On the first iteration over the files in the directory, concatenator reads attributes from the JSON file to get the information about the data. The attributes are defined in the section [Saving Data](HUJI-Reciever.md/#saving-data). 
 
 The concatenator scans selected directory for files which end with `.h5`. Finds last concatenated file and starts concatenation from the nearest in the list of files. 
 
