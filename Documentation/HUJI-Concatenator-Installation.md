@@ -26,7 +26,7 @@
 ## Additional external resources:
 
 1. [Source code for HUJI Concatenator](https://github.com/Antcating/DAS-Febus-Concat)
-2. [Installation instructions](./HUJI-Concatenator.md)
+2. [Installation instructions](./HUJI-Concatenator)
 
 
 ## Getting Started <a name = "getting_started"></a>
