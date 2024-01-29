@@ -3,7 +3,7 @@
 ## Table of Contents
 - [HUJI Concatenator](#huji-concatenator)
   - [Table of Contents](#table-of-contents)
-  - [Additional external resources:](#additional-external-resources)
+  - [Additional resources:](#additional-resources)
   - [Getting Started ](#getting-started-)
     - [Prerequisites](#prerequisites)
     - [Installing](#installing)
@@ -11,6 +11,8 @@
       - [PATHs](#paths)
       - [Data characteristics](#data-characteristics)
       - [Specific configuration](#specific-configuration)
+      - [LOG](#log)
+        - [Telegram](#telegram)
   - [Usage ](#usage-)
     - [Manual use](#manual-use)
       - [Using Python](#using-python)
@@ -23,7 +25,7 @@
     - [Splitting](#splitting)
 
 
-## Additional external resources:
+## Additional resources:
 
 1. [Source code for HUJI Concatenator](https://github.com/Antcating/DAS-Febus-Concat)
 2. [Top-Level overview of the Concatenator](./HUJI-Concatenator)
@@ -92,6 +94,26 @@ DATA_LOSE_THRESHOLD = (packet length without redundancy) + (packet redundancy le
 `CONCAT_TIME` length of chunks processed by Packet Concatenation after concatenation (in seconds)
 
 Ensure that you provided properly updated `config.ini` and you ready to go.
+
+#### LOG
+
+Used for configuring internal logger. Logger file is located in `LOCALPATH/log`.
+
+- `LOG_LEVEL` variable defines the log level of the file logger, and is set to `INFO` by default.
+
+- `CONSOLE_LOG` is a boolean (True/False) that defines whether console output should be logged. It is set to True by default.
+
+- `CONSOLE_LOG_LEVEL` defines the log level of the console logger. If not provided, it defaults to `INFO`.
+
+##### Telegram
+
+Enables exception logging to Telegram using TelegramBotAPI
+
+- `USE_TELEGRAM` a boolean (True/False) that enables or disables Telegram logging.
+
+- `token` a string that represents the token provided by Telegram to operate the bot.
+
+- `channel` a string that represents the Telegram channel where notifications will be sent.
 
 ## Usage <a name = "usage"></a>
 

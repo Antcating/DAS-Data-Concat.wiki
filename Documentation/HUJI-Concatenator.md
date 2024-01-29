@@ -5,7 +5,7 @@
 
 - [HUJI Concatenator](#huji-concatenator)
   - [Table of contents](#table-of-contents)
-  - [Additional external resources:](#additional-external-resources)
+  - [Additional resources:](#additional-resources)
 - [Top-level description](#top-level-description)
   - [Concatenation](#concatenation)
     - [Reading directories](#reading-directories)
@@ -17,7 +17,7 @@
 
 The HUJI concatenator concatenates the data to the HDF5 files and saves them to the HUJI NAS. The concatenation is performed once a day at 03:00 AM. Data is concatenated in chucks of the defined size. The size of the chunk is defined in the configuration file. The files are saved to HUJI NAS in the directory defiend in configuration file. The files are saved in the following format: `YYYY/YYYYMMDD/YYYYMMDD_{chunk timestamp}.h5
 
-## Additional external resources:
+## Additional resources:
 
 1. [Source code for HUJI Concatenator](https://github.com/Antcating/DAS-Febus-Concat)
 2. [Installation instructions](./HUJI-Concatenator-Installation)

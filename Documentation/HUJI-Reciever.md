@@ -2,7 +2,11 @@
 
 The HUJI receiver and concatenator is a computer that receives the data from the Febus's DAS data sender using ZMQ protocol and concatenates the data to the HDF5 file.
 
+## Table of Contents
+
 - [HUJI Receiver](#huji-receiver)
+  - [Table of Contents](#table-of-contents)
+  - [Additional resources:](#additional-resources)
   - [Data specification](#data-specification)
   - [Receiver specification](#receiver-specification)
     - [Connecting to the sender](#connecting-to-the-sender)
@@ -11,6 +15,11 @@ The HUJI receiver and concatenator is a computer that receives the data from the
     - [Downsampling data](#downsampling-data)
     - [Saving data](#saving-data)
   - [Schedulling](#schedulling)
+
+## Additional resources:
+
+1. [Source code for HUJI Reciever](https://github.com/Antcating/DAS-Febus-Client)
+2. [Installation instructions](./HUJI-Reciever-Installation)
 
 
 ## Data specification
