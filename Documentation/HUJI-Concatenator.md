@@ -20,7 +20,7 @@ The HUJI concatenator concatenates the data to the HDF5 files and saves them to 
 ## Additional external resources:
 
 1. [Source code for HUJI Concatenator](https://github.com/Antcating/DAS-Febus-Concat)
-2. [Installation instructions](./HUJI-Concatenator-Installation.md)
+2. [Installation instructions](./HUJI-Concatenator-Installation)
 
 # Top-level description
 
