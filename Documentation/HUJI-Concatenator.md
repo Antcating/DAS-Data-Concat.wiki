@@ -1,16 +1,28 @@
-
 # HUJI Concatenator
 
-The HUJI concatenator concatenates the data to the HDF5 files and saves them to the HUJI NAS. The concatenation is performed once a day at 03:00 AM. Data is concatenated in chucks of the defined size. The size of the chunk is defined in the configuration file. The files are saved to HUJI NAS in the directory defiend in configuration file. The files are saved in the following format: `YYYY/YYYYMMDD/YYYYMMDD_{chunk timestamp}.h5
+
+## Table of contents
 
 - [HUJI Concatenator](#huji-concatenator)
+  - [Table of contents](#table-of-contents)
+  - [Additional external resources:](#additional-external-resources)
+- [Top-level description](#top-level-description)
   - [Concatenation](#concatenation)
     - [Reading directories](#reading-directories)
     - [Reading files](#reading-files)
     - [Concatenation](#concatenation-1)
       - [Two-list concatenation](#two-list-concatenation)
     - [Saving data to NAS](#saving-data-to-nas)
+  - [Schedulling](#schedulling)
 
+The HUJI concatenator concatenates the data to the HDF5 files and saves them to the HUJI NAS. The concatenation is performed once a day at 03:00 AM. Data is concatenated in chucks of the defined size. The size of the chunk is defined in the configuration file. The files are saved to HUJI NAS in the directory defiend in configuration file. The files are saved in the following format: `YYYY/YYYYMMDD/YYYYMMDD_{chunk timestamp}.h5
+
+## Additional external resources:
+
+1. [Source code for HUJI Concatenator](https://github.com/Antcating/DAS-Febus-Concat)
+2. [Installation instructions](./HUJI-Concatenator-Installation.md)
+
+# Top-level description
 
 ## Concatenation
 
@@ -47,3 +59,7 @@ This approach allows to eliminate unnecessary resizes of the numpy arrays (which
 ### Saving data to NAS
 
 The concatenator saves the data to the NAS in the following format: `YYYY/YYYYMMDD/YYYYMMDD_{chunk timestamp}.h5`. The path is defined in the configuration file. The concatenator saves the data to the NAS mounted to the HUJI receiver and concatenator.
+
+## Schedulling
+
+As target system is Linux, the receiver is scheduled using `systemd service`. The service is defined in the `FebusConcatDaily.service` file. The service is started at the specified time.
