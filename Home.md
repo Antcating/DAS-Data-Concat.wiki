@@ -10,6 +10,10 @@ This repo provides means of reading the uncompressed DAS data and perform lossy 
 
 Program could be deployed for autonomous operations on the Linux (using systemd scripts in the repo) or Windows (using built-in Scheduler).
 
+## Documentation 
+
+> Documentation and specifics of the implementation could be found in the [DAS Concat Documentation](./DAS-Concat-Documentation) file.
+
 ## Installation and configuration 
 
-Installation is described in the the [DAS Installation](./DAS-Concat-Installation)
+> Installation process is described in the [DAS Installation](./DAS-Concat-Installation) file.
