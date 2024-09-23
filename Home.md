@@ -1,17 +1,15 @@
-# Home
+# DAS Concat Wiki
 
-## About the project
+## About the repo
 
-This project is the part of the DAS monitoring system. It is responsible for the concatenation of the data from the Febus's DAS system deployed at Mekorot site. 
+Due to storage and bandwidth limitations it is unreasonable to store DAS data in the original spatial and temporal resolutions. This repo provides the unified codebase for reading and concatenating data from FEBUS and Prisma DAS systems. 
 
-## Purpose of the system
+## Brief overview
 
-The purpose of the system is to enable the near-real-time monitoring of the DAS data. It performs the following tasks:
-1. Receives the data from the Febus's DAS system
-2. Concatenates the data to the HDF5 files
-3. Saves the data to the HUJI NAS
-4. Transfers the data to the HUJI cluster
+This repo provides means of reading the uncompressed DAS data and perform lossy compression and concatenation. The rate of the temporal and spatial compression could be adjusted in the config file. Program deals by itself with overlaps or gaps in the data (although overlaps are not actively used to check the consistency of the data).
 
-You can find the detailed description of the system in the [System Architecture](wiki/System_Architecture.md) page.
+Program could be deployed for autonomous operations on the Linux (using systemd scripts in the repo) or Windows (using built-in Scheduler).
 
-The documentation of the system is available at [Documentation](wiki/Documentation.md).
+## Installation and configuration 
+
+Installation is described in the the [DAS Installation](./DAS-Concat-Installation)
