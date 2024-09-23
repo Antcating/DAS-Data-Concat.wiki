@@ -28,7 +28,7 @@ This program can be used in the near real-time down-sampling/concatenation scena
 
 This project is fully written in Python and uses several external libraries to operate: `h5py` for `HDF5` manipulations and `numpy` for math operations.
 
-![Flow diagram](./das-concat.png)
+![Flow diagram](./das-data-concat.png)
 *Flow of the program*
 
 ### 1.3.1. Concatenation
