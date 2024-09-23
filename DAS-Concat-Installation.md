@@ -56,7 +56,7 @@ Before running the program, you have to edit the config file `config.ini`. The f
 
 ## 1.3. Usage <a name = "usage"></a>
 
-Program will scan `LOCALPATH` directory (provided in `config.ini`) for subdirectories named in `YYYYMMDD`  format.
+Program will scan `LOCALPATH` directory (provided in `config.ini`) for sub-directories and store them for further processing.
 
 ### 1.3.1. Manual use
 
