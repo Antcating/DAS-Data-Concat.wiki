@@ -60,6 +60,6 @@ Filled-up array is saves to the NAS in the following format: `YYYY/YYYYMMDD/YYYY
 
 ### 1.3.3. Internal flags
 
-`_offset` – internal flag for FEBUS data, that indicates that time-offset was applied to the data and states the offset as a value. Added on 24/09/2024 added internal flag. **Important**: Data from 23/09/2024 doesn't have this flag, but offset is already applied. For earlier data see `_packet_time` flag.
+`_offset` – internal flag for FEBUS data, that indicates that time-offset was applied to the data and states the offset as a value. Added on 24/09/2024 and could be found in attributes on the FEBUS data since. **Important**: Data from 23/09/2024 doesn't have this flag, but offset is already applied. For earlier data see `_packet_time` flag.
 
-`_packet_time` – flag for FEBUS data, that shows that offset wsa retroactively applied to the data. Offset ensures that timestamp of the data is **on the beggining of the packet**. Could be found in the data before 23/09/2024.
+`_packet_time` – [**LEGACY**] flag for FEBUS data, that shows that offset was retroactively applied to the data. Offset ensures that timestamp of the data is **on the beggining of the packet**. It stores the original timestamp of the data. Could be found in the data before 23/09/2024.
