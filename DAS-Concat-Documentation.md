@@ -11,8 +11,7 @@
       - [1.3.1.2. Generate list of files and sort them out](#1312-generate-list-of-files-and-sort-them-out)
       - [1.3.1.3. Reading data from file and concatenation to array](#1313-reading-data-from-file-and-concatenation-to-array)
     - [1.3.2. Saving concatenation array to NAS](#132-saving-concatenation-array-to-nas)
-    - [1.3.3. Schedulling](#133-schedulling)
-    - [](#)
+    - [1.3.3. Internal flags](#133-internal-flags)
 
 ## 1.2. High-level description 
 
@@ -59,9 +58,8 @@ Filled-up array is saves to the NAS in the following format: `YYYY/YYYYMMDD/YYYY
 
 ---
 
-### 1.3.3. Schedulling
+### 1.3.3. Internal flags
 
-As target system is Linux, the receiver is scheduled using `systemd service`. The service is defined in the `FebusConcatDaily.service` file. The service is started at the specified time.
+`_offset` – internal flag for FEBUS data, that indicates that time-offset was applied to the data and states the offset as a value. Added on 24/09/2024 added internal flag. **Important**: Data from 23/09/2024 doesn't have this flag, but offset is already applied. For earlier data see `_packet_time` flag.
 
-
-###
+`_packet_time` – flag for FEBUS data, that shows that offset wsa retroactively applied to the data. Offset ensures that timestamp of the data is **on the beggining of the packet**. Could be found in the data before 23/09/2024.
